@@ -667,7 +667,7 @@
   quoteStatus.textContent = "Fetching quote...";
 
   try {
-    const res = await fetch("/api/quote.js");
+    const res = await fetch("/api/quote");
     const data = await res.json();
 
     quoteText.textContent = "“" + data.quote + "”";
