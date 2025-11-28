@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cancer Awareness & Support</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap CSS -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+    crossorigin="anonymous"
+  />
+
+  <style>
+    :root {
+      --primary-color: #9c27b0;
+      --primary-light: #e1bee7;
+      --accent-color: #e91e63;
+      --bg-dark: #0b0214;
+    }
+
+    * {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background: radial-gradient(circle at top left, #2b0b3a, #050008 60%);
+      color: #f7f2ff;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: rgba(5, 0, 18, 0.9);
+      backdrop-filter: blur(10px);
+    }
+
+    .navbar-brand span {
+      color: var(--accent-color);
+    }
+
+    .nav-link {
+      color: #f8eefe !important;
+      font-weight: 500;
+    }
+
+    .nav-link:hover {
+      color: var(--accent-color) !important;
+    }
+
+    /* Hero Section */
+    .hero-section {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding-top: 72px; /* navbar height offset */
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+          135deg,
+          rgba(156, 39, 176, 0.65),
+          rgba(233, 30, 99, 0.7)
+        ),
+        url("https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1600&q=80")
+          center/cover no-repeat;
+      filter: grayscale(10%);
+      opacity: 0.45;
+      z-index: -2;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top, rgba(11, 2, 20, 0.7), #050008);
+      z-index: -1;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      background: rgba(11, 2, 20, 0.8);
+      border: 1px solid rgba(225, 190, 231, 0.4);
+      font-size: 0.85rem;
+      color: var(--primary-light);
+    }
+
+    .hero-badge span.ribbon-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-color), var(--primary-color));
+      box-shadow: 0 0 12px rgba(233, 30, 99, 0.9);
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .hero-subtitle {
+      font-size: 1rem;
+      color: #f3e5f5;
+      max-width: 550px;
+    }
+
+    .hero-cta-btn {
+      border-radius: 999px;
+      padding: 0.7rem 1.8rem;
+      font-weight: 600;
+      border: none;
+      background: linear-gradient(135deg, var(--accent-color), var(--primary-color));
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .hero-cta-btn:hover {
+      opacity: 0.94;
+      transform: translateY(-1px);
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+      font-size: 0.95rem;
+    }
+
+    .hero-stat-pill {
+      padding: 0.65rem 0.95rem;
+      border-radius: 1rem;
+      background: rgba(6, 0, 16, 0.7);
+      border: 1px solid rgba(176, 128, 228, 0.4);
+    }
+
+    .hero-illustration-card {
+      background: radial-gradient(circle at top left, #4a148c, #1a0730);
+      border-radius: 1.75rem;
+      padding: 1.8rem;
+      border: 1px solid rgba(225, 190, 231, 0.4);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8);
+    }
+
+    .hero-ribbon-icon {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: radial-gradient(circle at top, #ff80ab, #f50057);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-ribbon-icon::after {
+      content: "";
+      position: absolute;
+      width: 120%;
+      height: 120%;
+      top: -80%;
+      left: -20%;
+      background: rgba(255, 255, 255, 0.25);
+      transform: rotate(25deg);
+    }
+
+    .hero-ribbon-icon svg {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-tagline {
+      font-size: 0.95rem;
+      color: #fce4ec;
+    }
+
+    .hero-progress {
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(252, 228, 236, 0.15);
+      overflow: hidden;
+      margin: 0.6rem 0 0.3rem;
+    }
+
+    .hero-progress-bar {
+      width: 72%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-color), #ffb300);
+      box-shadow: 0 0 12px rgba(233, 30, 99, 0.8);
+    }
+
+    /* Sections */
+    section {
+      padding: 4.5rem 0;
+    }
+
+    .section-title {
+      font-weight: 700;
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-subtitle {
+      color: #e1bee7;
+      max-width: 650px;
+      margin: 0 auto 2.5rem;
+    }
+
+    .glass-card {
+      background: rgba(10, 0, 25, 0.9);
+      border-radius: 1.5rem;
+      border: 1px solid rgba(225, 190, 231, 0.35);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.85);
+      padding: 1.8rem;
+    }
+
+    .pill-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      background: rgba(156, 39, 176, 0.18);
+      color: #fce4ec;
+    }
+
+    .pill-label-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-color);
+    }
+
+    .icon-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(225, 190, 231, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.8rem;
+      font-size: 1.2rem;
+    }
+
+    .list-check li {
+      margin-bottom: 0.35rem;
+    }
+
+    .list-check li::marker {
+      content: "✓ ";
+      color: #ffb300;
+      font-weight: 700;
+    }
+
+    /* Quotes Section */
+    .quote-text {
+      font-size: 1rem;
+      font-style: italic;
+      color: #fff3e0;
+    }
+
+    .quote-author {
+      font-size: 0.9rem;
+      margin-top: 0.7rem;
+      color: #ffccbc;
+    }
+
+    .btn-soft {
+      border-radius: 999px;
+      padding: 0.4rem 1rem;
+      font-size: 0.9rem;
+      border: 1px solid rgba(225, 190, 231, 0.5);
+      background: rgba(10, 0, 25, 0.95);
+      color: #f8eefe;
+    }
+
+    .btn-soft:hover {
+      background: rgba(225, 190, 231, 0.1);
+      color: #ffffff;
+    }
+
+    /* Contact */
+    .form-control,
+    .form-control:focus,
+    .form-control:active {
+      background: rgba(7, 0, 19, 0.9);
+      border-radius: 1rem;
+      border: 1px solid rgba(225, 190, 231, 0.35);
+      color: #f8eefe;
+    }
+
+    .form-control::placeholder {
+      color: #b39ddb;
+    }
+
+    .contact-info {
+      font-size: 0.95rem;
+      color: #e1bee7;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid rgba(225, 190, 231, 0.3);
+      padding: 1.3rem 0;
+      font-size: 0.85rem;
+      color: #d1c4e9;
+    }
+
+    @media (max-width: 767.98px) {
+      .hero-section {
+        text-align: center;
+      }
+      .hero-stats {
+        justify-content: center;
+      }
+      .hero-illustration-card {
+        margin-top: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold text-light" href="#">
+        Cancer<span>Care</span>
+      </a>
+      <button
+        class="navbar-toggler text-light border-0"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#navMenu"
+        aria-controls="navMenu"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="#f3e5f5">
+            <path d="M3 6h18M3 12h18M3 18h18" stroke="#f3e5f5" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+          <li class="nav-item mx-lg-2">
+            <a class="nav-link" href="#awareness">Awareness</a>
+          </li>
+          <li class="nav-item mx-lg-2">
+            <a class="nav-link" href="#quotes">Quotes</a>
+          </li>
+          <li class="nav-item mx-lg-2">
+            <a class="nav-link" href="#contact">Contact</a>
+          </li>
+          <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+            <a href="#contact" class="btn btn-sm hero-cta-btn">Get Support</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero / Landing Section -->
+  <section class="hero-section" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <!-- Left: Text -->
+        <div class="col-lg-6">
+          <div class="hero-badge mb-3">
+            <span class="ribbon-dot"></span>
+            Together, we fight. Together, we heal.
+          </div>
+          <h1 class="hero-title mb-3">
+            Cancer Awareness & Support<br />
+            for Every Brave Heart.
+          </h1>
+          <p class="hero-subtitle mb-4">
+            Early detection, emotional support, and the right information can change lives. 
+            This space is for patients, families, and friends to learn, connect, and find hope.
+          </p>
+
+          <div class="d-flex flex-wrap align-items-center gap-3 mb-3">
+            <a href="#contact" class="btn hero-cta-btn">Talk to Us</a>
+            <a href="#awareness" class="btn btn-soft">Learn More</a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="hero-stat-pill">
+              <small class="text-uppercase text-muted">Awareness</small><br />
+              <span class="fw-semibold">Early checks save lives</span>
+            </div>
+            <div class="hero-stat-pill">
+              <small class="text-uppercase text-muted">Support</small><br />
+              <span class="fw-semibold">You are never alone</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Illustration / Info card -->
+        <div class="col-lg-5 ms-lg-auto">
+          <div class="hero-illustration-card">
+            <div class="hero-ribbon-icon">
+              <!-- Simple ribbon icon using SVG -->
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M12 3C9.79 3 8 4.79 8 7c0 1.13.47 2.15 1.23 2.88L7 17l2.5-.5L11 20l1-3 2 3 1.5-3.5L17 17l-2.23-7.12C15.53 9.15 16 8.13 16 7c0-2.21-1.79-4-4-4z"
+                  fill="#fff"
+                />
+              </svg>
+            </div>
+            <h5 class="mb-2">You are stronger than you feel.</h5>
+            <p class="hero-tagline mb-3">
+              Whether you are a patient, survivor, or caregiver, your journey matters. 
+              Take a deep breath. One step at a time is enough.
+            </p>
+            <div>
+              <div class="d-flex justify-content-between align-items-center">
+                <small class="text-muted">Awareness & Support Goal</small>
+                <small class="fw-semibold text-light">72% complete</small>
+              </div>
+              <div class="hero-progress">
+                <div class="hero-progress-bar"></div>
+              </div>
+              <small class="text-muted">Every shared story and checkup moves us forward.</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Awareness Section -->
+  <section id="awareness">
+    <div class="container">
+      <div class="text-center">
+        <h2 class="section-title">Cancer Awareness & Early Detection</h2>
+        <p class="section-subtitle">
+          Simple, regular checks and a bit of knowledge can greatly improve outcomes. 
+          Awareness is the first step towards prevention and early treatment.
+        </p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="glass-card h-100">
+            <div class="icon-circle">
+              <span>🩺</span>
+            </div>
+            <h5>Know the Common Signs</h5>
+            <p class="small text-light-50">
+              Unexplained weight loss, prolonged cough, lumps, unusual bleeding, or persistent fatigue are some warning signs.
+            </p>
+            <ul class="list-unstyled list-check small">
+              <li>Do not ignore symptoms for long.</li>
+              <li>Listen to your body’s changes.</li>
+              <li>Consult a doctor when something feels off.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="glass-card h-100">
+            <div class="icon-circle">
+              <span>📅</span>
+            </div>
+            <h5>Regular Screening Matters</h5>
+            <p class="small text-light-50">
+              Screening tests help detect cancer even before symptoms appear, when it’s often easier to treat.
+            </p>
+            <ul class="list-unstyled list-check small">
+              <li>Schedule routine health checkups.</li>
+              <li>Know age-based screening guidelines.</li>
+              <li>Encourage loved ones to get screened too.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="glass-card h-100">
+            <div class="icon-circle">
+              <span>🤝</span>
+            </div>
+            <h5>Emotional & Social Support</h5>
+            <p class="small text-light-50">
+              A kind word, a listening ear, or a support group can reduce stress and bring hope to patients and families.
+            </p>
+            <ul class="list-unstyled list-check small">
+              <li>Talk openly about feelings.</li>
+              <li>Join local or online support groups.</li>
+              <li>Reach out—help is always closer than you think.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quotes Section (Bonus: Real-time from API) -->
+  <section id="quotes">
+    <div class="container">
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-6">
+          <div class="pill-label mb-2">
+            <span class="pill-label-dot"></span>
+            Real-time Inspiration
+          </div>
+          <h2 class="section-title">Words of Strength & Hope</h2>
+          <p class="section-subtitle mb-0 text-start">
+            Whenever you feel low, a few powerful words can remind you of your inner strength.
+            Tap the button to load a new quote.
+          </p>
+        </div>
+        <div class="col-lg-6">
+          <div class="glass-card">
+            <p id="quoteText" class="quote-text mb-2">
+              Loading an inspiring quote for you...
+            </p>
+            <p id="quoteAuthor" class="quote-author mb-3"></p>
+            <div class="d-flex justify-content-between align-items-center">
+              <button id="newQuoteBtn" class="btn-soft">
+                🔄 New Quote
+              </button>
+              <small id="quoteStatus" class="text-muted small">
+                Powered by ZenQuotes API
+              </small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <div class="container">
+      <div class="text-center">
+        <h2 class="section-title">Reach Out for Support</h2>
+        <p class="section-subtitle">
+          Whether you have a doubt, need emotional support, or want to share your story, 
+          send us a message. We’re here to listen.
+        </p>
+      </div>
+
+      <div class="row g-4">
+        <!-- Contact Form -->
+        <div class="col-lg-7">
+          <div class="glass-card">
+            <h5 class="mb-3">Send Us a Message</h5>
+            <!-- NOTE: No backend. This form will not submit data anywhere. -->
+            <form>
+              <div class="mb-3">
+                <label for="name" class="form-label small">Full Name</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="name"
+                  placeholder="Enter your name"
+                  required
+                />
+              </div>
+              <div class="mb-3">
+                <label for="email" class="form-label small">Email Address</label>
+                <input
+                  type="email"
+                  class="form-control"
+                  id="email"
+                  placeholder="name@example.com"
+                  required
+                />
+              </div>
+              <div class="mb-3">
+                <label for="message" class="form-label small">Message</label>
+                <textarea
+                  class="form-control"
+                  id="message"
+                  rows="4"
+                  placeholder="Share your question, story, or concern..."
+                  required
+                ></textarea>
+              </div>
+              <button type="submit" class="btn hero-cta-btn mt-1 w-100">
+                Submit (Demo Only)
+              </button>
+              <small class="d-block mt-2 text-muted">
+                This is a demo form for the web page task. No data will actually be sent.
+              </small>
+            </form>
+          </div>
+        </div>
+
+        <!-- Contact Info / Support Info -->
+        <div class="col-lg-5">
+          <div class="glass-card h-100">
+            <h5 class="mb-3">If You Need Urgent Help</h5>
+            <p class="contact-info">
+              For immediate medical help, please contact your nearest hospital or emergency helpline.
+              This website is for awareness and emotional support only.
+            </p>
+            <ul class="list-unstyled contact-info">
+              <li class="mb-2">
+                📍 <strong>Find Local Support:</strong><br />
+                Search for cancer support groups and NGOs in your city.
+              </li>
+              <li class="mb-2">
+                🧠 <strong>Mental Health:</strong><br />
+                Connecting with a counselor or therapist can ease anxiety and fear.
+              </li>
+              <li class="mb-2">
+                👨‍👩‍👧 <strong>Family & Friends:</strong><br />
+                Don’t hesitate to lean on your loved ones—they want to be there for you.
+              </li>
+            </ul>
+            <p class="small text-muted mt-3 mb-0">
+              <em>“You may not control all the events that happen to you, but you can decide not to be reduced by them.”</em>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+      <span>&copy; <span id="year"></span> CancerCare — Awareness & Support.</span>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS Bundle -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"
+  ></script>
+
+  <!-- Quotes Script -->
+  <script>
+    const quoteText = document.getElementById("quoteText");
+    const quoteAuthor = document.getElementById("quoteAuthor");
+    const newQuoteBtn = document.getElementById("newQuoteBtn");
+    const quoteStatus = document.getElementById("quoteStatus");
+    const yearSpan = document.getElementById("year");
+
+    // Set footer year
+    yearSpan.textContent = new Date().getFullYear();
+
+    async function fetchQuote() {
+  quoteStatus.textContent = "Fetching quote...";
+
+  try {
+    const res = await fetch("/api/quote.js");
+    const data = await res.json();
+
+    quoteText.textContent = "“" + data.quote + "”";
+    quoteAuthor.textContent = "";
+    quoteStatus.textContent = "Tap again for another quote";
+
+  } catch (error) {
+    quoteText.textContent =
+      "Unable to fetch a quote. Please try again.";
+    quoteAuthor.textContent = "";
+    quoteStatus.textContent = "Check your internet connection.";
+  }
+}
+
+
+    // Initial quote load
+    fetchQuote();
+
+    // Button handler
+    newQuoteBtn.addEventListener("click", fetchQuote);
+  </script>
+</body>
+</html>
